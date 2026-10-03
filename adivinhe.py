@@ -1,6 +1,3 @@
-# app.py
-# Jogo "Adivinhe o Número" 
-
 
 from flask import Flask, render_template_string, request, session, redirect, url_for, Response
 import random
@@ -9,7 +6,6 @@ import os
 app = Flask(__name__)
 app.secret_key = os.urandom(24)
 
-# Configurações do jogo
 MIN_NUM = 1
 MAX_NUM = 100
 
@@ -48,7 +44,7 @@ HTML_TEMPLATE = '''
     {% endif %}
 
     <footer>
-      <small>Segredo entre {{ min_num }} e {{ max_num }} — boa sorte! 🌟</small>
+      <small>Segredo entre {{ min_num }} e {{ max_num }} — boa sorte!</small>
     </footer>
   </div>
 </body>
@@ -139,7 +135,7 @@ def guess():
     message = None
     message_type = ''
 
-    # validação simples
+   
     try:
         guess_val = int(guess_raw)
     except ValueError:
@@ -162,10 +158,10 @@ def guess():
         message = f'Parabéns! {guess_val} está correto!'
         message_type = 'success'
     elif guess_val < secret:
-        message = 'Mais alto! 🔼'
+        message = 'Mais alto!'
         message_type = 'hint'
     else:
-        message = 'Mais baixo! 🔽'
+        message = 'Mais baixo!'
         message_type = 'hint'
 
     return render_template_string(HTML_TEMPLATE,
